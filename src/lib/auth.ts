@@ -4,6 +4,11 @@ export type SessionUser = {
   email: string;
   role: string;
   subscriptionActive?: boolean;
+  plan?: string;
+  planLabel?: string;
+  createdAt?: string | null;
+  expiresAt?: string | null;
+  status?: string;
 };
 
 /** Local offline install treats workspace owner as admin. */

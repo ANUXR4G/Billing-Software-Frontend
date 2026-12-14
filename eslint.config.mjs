@@ -20,6 +20,14 @@ const eslintConfig = [
       "next-env.d.ts",
     ],
   },
+  {
+    rules: {
+      // React Compiler / eslint-plugin-react-hooks v7 extras — noisy on
+      // legitimate mount + filter-reset patterns; keep core-web-vitals on.
+      "react-hooks/set-state-in-effect": "off",
+      "react-hooks/purity": "off",
+    },
+  },
 ];
 
 export default eslintConfig;

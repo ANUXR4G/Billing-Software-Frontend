@@ -14,9 +14,17 @@ import { PROFILE_PLACEHOLDERS } from '@shared/schema';
 import { computeLine, computeTotals, round2, stateCodeFromGstin } from '@shared/gst';
 import { nextNumberForPrefix, todayIso, addDaysIso } from '@shared/bill-number';
 import { uid } from '@/lib/utils';
+import type { SessionUser } from '@/lib/auth';
+
+function apiUrl(path: string) {
+  if (/^https?:\/\//i.test(path)) return path;
+  const base = (process.env.NEXT_PUBLIC_API_URL || '').replace(/\/$/, '');
+  if (base && path.startsWith('/')) return `${base}${path}`;
+  return path;
+}
 
 async function apiFetch<T = unknown>(url: string, options: RequestInit = {}): Promise<T> {
-  const res = await fetch(url, {
+  const res = await fetch(apiUrl(url), {
     headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
     ...options,
   });
@@ -589,9 +597,9 @@ export const api = {
 
   // Soft auth for schema UI — offline-local by default
   auth: {
-    me: async () => {
+    me: async (): Promise<SessionUser | null> => {
       if (typeof window === 'undefined') return null;
-      const offlineOwner = {
+      const offlineOwner: SessionUser = {
         id: 'local',
         name: '',
         email: 'local@offline',
@@ -605,30 +613,30 @@ export const api = {
       try {
         const raw = localStorage.getItem('gst_session_user');
         if (!raw) return offlineOwner;
-        const user = JSON.parse(raw) as Record<string, unknown>;
+        const user = JSON.parse(raw) as SessionUser;
         // Drop the old offline placeholder so the UI can show profile.businessName.
         if (isPlaceholderName(user.name)) user.name = '';
-        return user as typeof offlineOwner & Record<string, unknown>;
+        return user;
       } catch {
         return offlineOwner;
       }
     },
-    login: async (email: string, password: string) => {
+    login: async (email: string, password: string): Promise<SessionUser> => {
       // Prefer admin-created workspace users when they exist on the server.
       try {
         const res = await apiFetch<{ user: Record<string, unknown> }>('/api/auth/login', {
           method: 'POST',
           body: JSON.stringify({ email, password }),
         });
-        const user = {
+        const user: SessionUser = {
           id: String(res.user.id || 'usr'),
           name: String(res.user.name || email.split('@')[0] || 'User'),
           email: String(res.user.email || email),
           role: String(res.user.role || 'user'),
           plan: String(res.user.plan || ''),
           planLabel: String(res.user.planLabel || ''),
-          createdAt: res.user.createdAt || null,
-          expiresAt: res.user.expiresAt ?? null,
+          createdAt: (res.user.createdAt as string | null) || null,
+          expiresAt: (res.user.expiresAt as string | null) ?? null,
           subscriptionActive: Boolean(res.user.subscriptionActive),
           status: String(res.user.status || 'active'),
         };
@@ -639,7 +647,7 @@ export const api = {
         const e = err as Error & { status?: number; code?: string };
         // Offline fallback only when admin has not created any managed users yet.
         if (e.status === 404 || e.code === 'NO_MANAGED_USERS') {
-          const user = {
+          const user: SessionUser = {
             id: 'local',
             name: email.split('@')[0] || 'User',
             email,
@@ -653,8 +661,8 @@ export const api = {
         throw err;
       }
     },
-    signup: async (name: string, email: string, _password: string) => {
-      const user = { id: uid('usr'), name, email, role: 'owner', subscriptionActive: false };
+    signup: async (name: string, email: string, _password: string): Promise<SessionUser> => {
+      const user: SessionUser = { id: uid('usr'), name, email, role: 'owner', subscriptionActive: false };
       localStorage.setItem('gst_session_user', JSON.stringify(user));
       document.cookie = 'gst_session=1; path=/; SameSite=Lax';
       return user;
