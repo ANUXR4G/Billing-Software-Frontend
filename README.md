@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Billing Software — Frontend
 
-## Getting Started
+Next.js 15 UI for GST invoices, quotations, GST returns, and reports.
 
-First, run the development server:
+## Quick start
 
 ```bash
+cp .env.example .env.local
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+App: `http://localhost:3000`  
+Requires the backend running (see `Billing-Software-Backend`).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Env vars
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+|---|---|
+| `API_ORIGIN` | Backend base URL for `/api/*` rewrites (server-side) |
+| `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Optional Razorpay key |
+| `NEXT_PUBLIC_API_URL` | Optional direct browser API base (advanced) |
 
-## Learn More
+## Production
 
-To learn more about Next.js, take a look at the following resources:
+1. Deploy the backend and set its `CORS_ORIGINS` to this frontend URL.
+2. Set `API_ORIGIN` (or your host’s rewrite) to the backend URL.
+3. `npm run build && npm start` (or deploy to Vercel).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+API_ORIGIN=https://your-api.example.com npm run build
+```
