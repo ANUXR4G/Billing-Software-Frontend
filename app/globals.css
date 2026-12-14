@@ -1,0 +1,251 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 17px;
+  }
+
+  :root {
+    /* Clay cream canvas system */
+    --background: 0 0% 100%; /* #ffffff canvas */
+    --foreground: 0 0% 4%; /* #0a0a0a ink */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+    --primary: 0 0% 4%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 43 43% 92%; /* #f5f0e0 surface-card */
+    --secondary-foreground: 0 0% 4%;
+    --muted: 43 43% 92%;
+    --muted-foreground: 0 0% 24%; /* #3d3d3d — high contrast on white */
+    --accent: 45 56% 95%; /* #faf5e8 surface-soft */
+    --accent-foreground: 0 0% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 72%; /* #b8b8b8 — clearly visible edges */
+    --input: 0 0% 72%;
+    --ring: 0 0% 4%;
+    --radius: 0.75rem; /* 12px md */
+
+    --ink: 0 0% 4%;
+    --body: 0 0% 12%;
+    --body-strong: 0 0% 4%;
+    --muted-soft: 0 0% 38%;
+    --canvas: 0 0% 100%;
+    --surface-soft: 45 56% 95%;
+    --surface-card: 43 43% 92%;
+    --surface-strong: 45 28% 88%;
+    --surface-dark: 180 43% 7%;
+    --surface-dark-elevated: 180 25% 13%;
+
+    --brand-pink: 340 100% 65%;
+    --brand-teal: 180 38% 16%;
+    --brand-lavender: 257 66% 79%;
+    --brand-peach: 24 100% 76%;
+    --brand-ochre: 43 77% 60%;
+    --brand-mint: 160 36% 74%;
+    --brand-coral: 6 100% 68%;
+  }
+
+  .dark {
+    --background: 180 43% 7%;
+    --foreground: 40 100% 97%;
+    --card: 180 25% 13%;
+    --card-foreground: 40 100% 97%;
+    --popover: 180 25% 13%;
+    --popover-foreground: 40 100% 97%;
+    --primary: 40 100% 97%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 180 20% 16%;
+    --secondary-foreground: 40 100% 97%;
+    --muted: 180 20% 16%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 180 20% 16%;
+    --accent-foreground: 40 100% 97%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 180 15% 22%;
+    --input: 180 15% 22%;
+    --ring: 40 100% 97%;
+
+    --ink: 40 100% 97%;
+    --body: 40 20% 80%;
+    --body-strong: 40 100% 97%;
+    --muted-soft: 0 0% 55%;
+    --canvas: 180 43% 7%;
+    --surface-soft: 180 25% 13%;
+    --surface-card: 180 20% 16%;
+    --surface-strong: 180 15% 20%;
+    --surface-dark: 0 0% 4%;
+    --surface-dark-elevated: 180 25% 13%;
+
+    --brand-pink: 340 80% 55%;
+    --brand-teal: 180 30% 22%;
+    --brand-lavender: 257 40% 45%;
+    --brand-peach: 24 70% 45%;
+    --brand-ochre: 43 60% 40%;
+    --brand-mint: 160 25% 35%;
+    --brand-coral: 6 70% 50%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'ss01' on, 'cv11' on;
+    color: hsl(var(--body));
+    background-color: hsl(var(--canvas));
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+
+  /* Grid children default to min-width:auto, which lets a long field
+     push the page wider than the content column. */
+  .grid > * {
+    min-width: 0;
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233d3d3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+  }
+
+  .dark select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23fff8eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  input[type='date'],
+  input[type='datetime-local'],
+  input[type='time'],
+  input[type='month'] {
+    min-height: 2.75rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+}
+
+@layer components {
+  .gst-surface {
+    @apply rounded-lg border border-border bg-canvas;
+  }
+
+  .gst-cream-card {
+    @apply rounded-xl border border-border bg-surface-card p-6;
+  }
+
+  .gst-feature-card {
+    @apply rounded-3xl p-8;
+  }
+
+  .gst-ink-card {
+    @apply rounded-3xl border-0 bg-surface-dark text-white;
+  }
+
+  /* Force readable white text on dark brand surfaces.
+     Light-mode primary is near-black; do not force white under .bg-primary in
+     dark mode (primary inverts to cream and icons would vanish). */
+  .gst-ink-card,
+  .gst-ink-card *,
+  .bg-teal,
+  .bg-teal *,
+  .bg-pink,
+  .bg-pink *,
+  .bg-surface-dark,
+  .bg-surface-dark * {
+    color: #ffffff;
+  }
+
+  :root:not(.dark) .bg-primary,
+  :root:not(.dark) .bg-primary * {
+    color: #ffffff;
+  }
+
+  .gst-ink-card .text-white\/55,
+  .bg-teal .text-white\/60,
+  .bg-teal .text-white\/75,
+  .gst-ink-card .text-white\/70 {
+    color: rgba(255, 255, 255, 0.7) !important;
+  }
+
+  .gst-ink-card .text-white\/55 {
+    color: rgba(255, 255, 255, 0.55) !important;
+  }
+
+  .bg-teal .text-white\/60 {
+    color: rgba(255, 255, 255, 0.6) !important;
+  }
+
+  .bg-teal .text-white\/75 {
+    color: rgba(255, 255, 255, 0.75) !important;
+  }
+
+  /* Cream CTAs on dark brand cards — keep dark ink in both themes.
+     (Do not use theme bg-canvas here: in dark mode canvas is dark.) */
+  .on-dark-cta,
+  .on-dark-cta * {
+    background-color: #fffaf0 !important;
+    color: #0a0a0a !important;
+  }
+  .on-dark-cta:hover,
+  .on-dark-cta:hover * {
+    background-color: #f5f0e6 !important;
+    color: #0a0a0a !important;
+  }
+}
+
+@media print {
+  /* Print margins; invoice number is kept out of the browser title
+     so Save-as-PDF does not stamp "date · INV/…" in the header. */
+  @page {
+    margin: 12mm;
+  }
+
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    background: white !important;
+  }
+  body {
+    background: white !important;
+  }
+
+  /* Document preview modal: print only the invoice/quotation sheet. */
+  body:has(.print-document) * {
+    visibility: hidden;
+  }
+  body:has(.print-document) .print-document,
+  body:has(.print-document) .print-document * {
+    visibility: visible;
+  }
+  body:has(.print-document) .print-document {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    box-shadow: none !important;
+  }
+}
